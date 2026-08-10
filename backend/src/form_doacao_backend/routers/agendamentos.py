@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from .. import models, schemas
 from ..constants import HORARIOS_VALIDOS
 from ..db import get_db
+from ..email import enviar_email
 
 router = APIRouter(prefix="/agendamentos", tags=["agendamentos"])
 
@@ -37,6 +38,7 @@ def criar_agendamento(
     db.add(agendamento)
     db.commit()
     db.refresh(agendamento)
+    enviar_email(dados.email_institucional)
     return agendamento
 
 

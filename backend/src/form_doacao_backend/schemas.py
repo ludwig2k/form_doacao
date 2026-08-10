@@ -31,6 +31,14 @@ class AgendamentoCreate(BaseModel):
             raise ValueError("CPF inválido")
         return only_digits(value)
 
+    @field_validator("email_institucional")
+    @classmethod
+    def validar_email(cls, value: EmailStr) -> EmailStr:
+        if not str(value).lower().endswith("@goias.gov.br"):
+            raise ValueError("E-mail inválido (não institucional)")
+        
+        return value
+
     @field_validator("telefone")
     @classmethod
     def validar_telefone(cls, value: str) -> str:

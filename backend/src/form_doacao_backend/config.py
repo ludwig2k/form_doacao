@@ -12,5 +12,8 @@ class Settings(BaseSettings):
     jwt_secret: str = "change-me-too-please-use-a-long-random-secret-in-production"
     jwt_expire_minutes: int = 480
 
+    email_id: str 
+    email_password: str
+
 
 settings = Settings()
