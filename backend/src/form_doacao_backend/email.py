@@ -21,7 +21,7 @@ def enviar_email(destiny_email):
         "plain"))
 
     try:
-        with smtplib.SMTP("mail.goias.gov.br", 587) as server:
+        with smtplib.SMTP("smtp.gmail.com", 587) as server:
             server.ehlo()
             server.starttls()
             server.ehlo()

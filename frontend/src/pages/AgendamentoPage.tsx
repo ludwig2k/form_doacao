@@ -114,7 +114,18 @@ export function AgendamentoPage() {
     <div className="mx-auto max-w-2xl">
       <h1 className="text-2xl font-semibold text-slate-900">Agendamento de doação de sangue</h1>
       <p className="mt-1 text-sm text-slate-600">
-        Preencha seus dados e escolha um horário disponível para a doação.
+        Preencha seus dados e escolha um horário disponível para a doação. <br />
+        Data da doação: 26/08/2026 <br />
+        Local: Anexo Universitário{" "}
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Anexo+Universitário"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Abrir localização no Google Maps"
+          className="ml-1"
+        >
+          📍
+        </a>
       </p>
 
       <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
@@ -185,6 +196,9 @@ export function AgendamentoPage() {
               onChange={(e) => atualizarCampo('unidade_lotacao', e.target.value)}
               className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
             />
+            <p className="mb-2 text-xs text-slate-500">
+              Independente da sua unidade de lotação ou do local de sua unidade, a doação será feita no anexo universitário
+            </p>
           </label>
 
           <label className="block">
